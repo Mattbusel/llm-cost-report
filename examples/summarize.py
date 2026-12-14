@@ -8,7 +8,7 @@ SYSTEM_PROMPT = "Summarize the support ticket in three bullet points for the on-
 
 def summarize(ticket: str) -> str:
     r = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4o-mini",
         messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": ticket}],
     )
     return r.choices[0].message.content
