@@ -1,0 +1,13 @@
+name: LLM cost report
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node --test test/index.test.js
+      - uses: ./

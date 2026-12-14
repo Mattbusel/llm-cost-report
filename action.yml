@@ -1,0 +1,54 @@
+name: 'LLM cost report'
+description: 'Comments on each pull request with the change in monthly LLM spend from model swaps and prompt edits in the diff.'
+author: 'Tensorust'
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'Token used to read the pull request files and post the comment. Needs pull-requests: write.'
+    required: false
+    default: ${{ github.token }}
+  calls-per-month:
+    description: 'Requests per month assumed for each call site the diff touches.'
+    required: false
+    default: '100000'
+  input-tokens:
+    description: 'Average input tokens per request.'
+    required: false
+    default: '1000'
+  output-tokens:
+    description: 'Average output tokens per request.'
+    required: false
+    default: '300'
+  default-model:
+    description: 'Model used to price prompt edits in files that name no model.'
+    required: false
+    default: 'gpt-4o'
+  paths:
+    description: 'Only scan files whose path contains one of these strings (comma separated). Default: all files.'
+    required: false
+    default: ''
+  comment:
+    description: 'Post or update one comment on the pull request (true/false). The report always goes to the job summary.'
+    required: false
+    default: 'true'
+  fail-above-usd:
+    description: 'Fail the check when the estimated monthly increase is above this many dollars. Default: never fail.'
+    required: false
+    default: ''
+  prices-url:
+    description: 'Price table (llm-prices JSON schema).'
+    required: false
+    default: 'https://raw.githubusercontent.com/Mattbusel/llm-prices/main/prices.json'
+
+outputs:
+  monthly-delta-usd:
+    description: 'Estimated change in monthly LLM spend, in dollars (negative means a saving).'
+  changes:
+    description: 'Number of model swaps, new or removed call sites and prompt edits found.'
+
+runs:
+  using: 'node24'
+  main: 'index.js'
