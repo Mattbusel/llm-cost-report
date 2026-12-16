@@ -1,5 +1,5 @@
 name: 'LLM cost report'
-description: 'Comments on each pull request with the change in monthly LLM spend from model swaps and prompt edits in the diff.'
+description: 'Every pull request''s effect on your AI bill: one PR comment with the monthly LLM spend change from model and prompt edits'
 author: 'Tensorust'
 branding:
   icon: 'dollar-sign'
